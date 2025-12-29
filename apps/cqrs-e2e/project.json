@@ -1,0 +1,17 @@
+{
+  "name": "cqrs-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "implicitDependencies": ["cqrs"],
+  "targets": {
+    "e2e": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{e2eProjectRoot}"],
+      "options": {
+        "jestConfig": "apps/cqrs-e2e/jest.config.cts",
+        "passWithNoTests": true
+      },
+      "dependsOn": ["cqrs:build", "cqrs:serve"]
+    }
+  }
+}
