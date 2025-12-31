@@ -1,7 +1,7 @@
 {
-  "name": "cqrs",
+  "name": "projection",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "apps/cqrs/src",
+  "sourceRoot": "apps/projection/src",
   "projectType": "application",
   "tags": [],
   "targets": {
@@ -10,7 +10,7 @@
       "options": {
         "command": "webpack-cli build",
         "args": ["--node-env=production"],
-        "cwd": "apps/cqrs"
+        "cwd": "apps/projection"
       },
       "configurations": {
         "development": {
@@ -23,8 +23,8 @@
       "cache": true,
       "executor": "@nx/js:prune-lockfile",
       "outputs": [
-        "{workspaceRoot}/dist/apps/cqrs/package.json",
-        "{workspaceRoot}/dist/apps/cqrs/package-lock.json"
+        "{workspaceRoot}/dist/apps/projection/package.json",
+        "{workspaceRoot}/dist/apps/projection/package-lock.json"
       ],
       "options": {
         "buildTarget": "build"
@@ -33,7 +33,7 @@
     "copy-workspace-modules": {
       "dependsOn": ["build"],
       "cache": true,
-      "outputs": ["{workspaceRoot}/dist/apps/cqrs/workspace_modules"],
+      "outputs": ["{workspaceRoot}/dist/apps/projection/workspace_modules"],
       "executor": "@nx/js:copy-workspace-modules",
       "options": {
         "buildTarget": "build"
@@ -49,15 +49,15 @@
       "defaultConfiguration": "development",
       "dependsOn": ["build"],
       "options": {
-        "buildTarget": "cqrs:build",
+        "buildTarget": "projection:build",
         "runBuildTargetDependencies": false
       },
       "configurations": {
         "development": {
-          "buildTarget": "cqrs:build:development"
+          "buildTarget": "projection:build:development"
         },
         "production": {
-          "buildTarget": "cqrs:build:production"
+          "buildTarget": "projection:build:production"
         }
       }
     },

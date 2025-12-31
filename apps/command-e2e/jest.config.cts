@@ -1,5 +1,5 @@
 export default {
-  displayName: 'cqrs-e2e',
+  displayName: 'command-e2e',
   preset: '../../jest.preset.js',
   globalSetup: '<rootDir>/src/support/global-setup.ts',
   globalTeardown: '<rootDir>/src/support/global-teardown.ts',
@@ -14,5 +14,5 @@ export default {
     ],
   },
   moduleFileExtensions: ['ts', 'js', 'html'],
-  coverageDirectory: '../../coverage/cqrs-e2e',
+  coverageDirectory: '../../coverage/command-e2e',
 };

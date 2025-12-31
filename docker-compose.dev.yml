@@ -1,0 +1,58 @@
+services:
+  kurrentdb:
+    image: docker.kurrent.io/kurrent-latest/kurrentdb:latest
+    environment:
+      - KURRENTDB_CLUSTER_SIZE=1
+      - KURRENTDB_RUN_PROJECTIONS=All
+      - KURRENTDB_START_STANDARD_PROJECTIONS=true
+      - KURRENTDB_NODE_PORT=2113
+      - KURRENTDB_INSECURE=true
+      - KURRENTDB_ENABLE_ATOM_PUB_OVER_HTTP=true
+    ports:
+      - "2113:2113"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:2113/health/live"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - type: volume
+        source: kurrentdb-volume-data
+        target: /var/lib/kurrentdb
+      - type: volume
+        source: kurrentdb-volume-logs
+        target: /var/log/kurrentdb
+
+  command:
+    build:
+      context: .
+      dockerfile: apps/command/Dockerfile.dev
+    container_name: cqrs-command
+    depends_on:
+      kurrentdb:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      NX_DAEMON: "false"
+      CHOKIDAR_USEPOLLING: "true"
+      CHOKIDAR_INTERVAL: "1000"
+      KURRENTDB_HOSTNAME: kurrentdb
+      KURRENTDB_PORT: "2113"
+      KURRENTDB_USERNAME: admin
+      KURRENTDB_PASSWORD: changeit
+      KURRENTDB_INSECURE: "true"
+    ports:
+      - "3000:3000"
+    volumes:
+      # Live code sync for development
+      - ./:/workspace
+      # Keep node_modules inside container
+      - /workspace/node_modules
+      # Keep Nx state/cache inside container (prevents host .nx from breaking watch)
+      - /workspace/.nx
+    working_dir: /workspace
+    command: ["sh", "-lc", "npx nx serve command --host=0.0.0.0"]
+
+volumes:
+  kurrentdb-volume-data:
+  kurrentdb-volume-logs:

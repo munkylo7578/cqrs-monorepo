@@ -38,7 +38,12 @@
       "options": {
         "targetName": "test"
       },
-      "exclude": ["apps/cqrs-e2e/**/*"]
+      "exclude": [
+        "apps/cqrs-e2e/**/*",
+        "apps/my-nest-app-e2e/**/*",
+        "apps/command-e2e/**/*",
+        "apps/projection-e2e/**/*"
+      ]
     }
   ]
 }
