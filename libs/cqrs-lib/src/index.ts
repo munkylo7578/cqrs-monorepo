@@ -6,3 +6,5 @@ export * from './lib/events';
 export * from './lib/eventstore';
 
 export * from './lib/utils';
+
+export * from './drizzle/schema'
