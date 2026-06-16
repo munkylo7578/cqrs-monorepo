@@ -4,6 +4,7 @@ import {
   jsonEvent,
   KurrentDBClient,
   START,
+  SubscribeToAllOptions,
 } from '@kurrent/kurrentdb-client';
 import { Class } from 'type-fest';
 
@@ -70,7 +71,7 @@ export class EventStoreService implements OnModuleInit, OnModuleDestroy {
     return client.subscribeToStream(streamName, options);
   }
 
-  subscribeToAll(options?: any) {
+  subscribeToAll(options?: SubscribeToAllOptions) {
     const client = this.getClient();
     return client.subscribeToAll(options);
   }
@@ -82,14 +83,25 @@ export class EventStoreService implements OnModuleInit, OnModuleDestroy {
     });
   }
 
+  async setStreamMaxAge(streamName: string, maxAgeSeconds: number): Promise<void> {
+    const client = this.getClient();
+    await client.setStreamMetadata(streamName, { maxAge: maxAgeSeconds });
+  }
+
   async mapAndAppend<T extends Record<string, unknown> & { id: string }>(
     eventData: T,
     eventClass: Class<BaseEvent>,
+    options?: { maxAgeSeconds?: number },
   ) {
     const eventName = eventClass.name.replace('Event', '');
 
     const event = this.createJsonEvent(eventName, { ...eventData });
     const streamName = `${getFirstCamelPart(eventClass).toLowerCase()}-${eventData.id}`;
     await this.appendToStream(streamName, [event]);
+
+    const maxAge = options?.maxAgeSeconds ?? this.config.maxAgeSeconds;
+    if (maxAge != null && maxAge > 0) {
+      await this.setStreamMaxAge(streamName, maxAge);
+    }
   }
 }

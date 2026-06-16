@@ -1,9 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { DRIZZLE_PROVIDER } from '../../drizzle/drizzle.provider';
+import { DRIZZLE_PROVIDER } from '@cqrs/db-lib';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import * as schema from '@cqrs/cqrs-lib';
+import * as schema from '@cqrs/db-lib';
 import { CreateUserDto } from './dto/create-user.dto';
-import { users } from '@cqrs/cqrs-lib';
+import { users } from '@cqrs/db-lib';
 
 @Injectable()
 export class UserService {

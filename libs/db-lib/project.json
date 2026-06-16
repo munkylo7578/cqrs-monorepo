@@ -1,0 +1,19 @@
+{
+  "name": "db-lib",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/db-lib/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/db-lib",
+        "main": "libs/db-lib/src/index.ts",
+        "tsConfig": "libs/db-lib/tsconfig.lib.json",
+        "assets": ["libs/db-lib/*.md"]
+      }
+    }
+  },
+  "tags": []
+}

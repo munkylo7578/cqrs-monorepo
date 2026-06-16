@@ -15,7 +15,8 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@cqrs/cqrs-lib": ["libs/cqrs-lib/src/index.ts"]
+      "@cqrs/cqrs-lib": ["libs/cqrs-lib/src/index.ts"],
+      "@cqrs/db-lib": ["libs/db-lib/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

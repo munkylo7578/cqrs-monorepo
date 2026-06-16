@@ -1,11 +1,11 @@
 import { defineConfig } from 'drizzle-kit';
 
 export default defineConfig({
-  schema: './libs/cqrs-lib/src/drizzle/schema/*',
-  out: './drizzle/migrations',
+  schema: './libs/db-lib/src/drizzle/schema/*',
+  out: './libs/db-lib/src/drizzle/migrations',
   dialect: 'postgresql',
   dbCredentials: {
-    url: process.env.DATABASE_URL!,
+    url: process.env.DATABASE_URL || 'postgresql://admin:admin123@localhost:5432/appdb',
   },
 });
 
